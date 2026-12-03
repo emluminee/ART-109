@@ -1,33 +1,48 @@
 // console.log("main script loaded");
 
 // Select HTML elements
-const header = document.querySelector("#header");
-const changeThemeButton = document.querySelector("#change-theme-button");
+const taskList = document.getElementById("tasklist");
 
-// Change theme button text
-function changeThemeButtonText() {
-    if (document.body.classList.contains("dark")) {
-        changeThemeButton.textContent = "Switch to Light Theme";
+function addTask() {
+    const task = document.createElement("div");
+    task.className = "task";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+   
+    const input = document.createElement("input");
+    input.type = "text";
+    input.placeholder = "Type your task here...";
+
+    checkbox.addEventListener("change", function() {
+    if (checkbox.checked) {
+        input.classList.add("completed");
     } else {
-        changeThemeButton.textContent = "Switch to Dark Theme";
+        input.classList.remove("completed");
     }
+});
+
+input.addEventListener("input", updateProgress);
+
+task.appendChild(checkbox);
+task.appendChild(input);
+taskList.appendChild(task);
+
+updateProgress();
 }
 
-// Toggle dark/light theme
-changeThemeButton.addEventListener("click", () => {
-    document.body.classList.toggle("dark");
-    changeThemeButtonText();
-});
+function updateProgress() {
+   
+    const tasks = document.querySelectorAll(".task");
+    let total = 0;
+    let completed = 0;
 
-// Set the correct button text when the page loads
-changeThemeButtonText();
-
-// Show the second image when the first image is clicked
-img1.addEventListener("click", () => {
-    img2.classList.toggle("hidden");
-});
-
-// Show the third image when the second image is clicked
-img2.addEventListener("click", () => {
-    img3.classList.toggle("hidden");
-});
+    tasks.forEach(task => {
+        const input = task.querySelector("input[type='text']");
+        const checkbox = task.querySelector("input[type='checkbox']");
+if (input.value.trim() !== "") {
+    total++;
+    if (checkbox.checked) {
+        completed++;
+    }
+    });
