@@ -11,16 +11,20 @@
 <body>
 
     <main>
-        <p> Add your tasks for the day below.</p>
-        <p id="progress"> Completed: 0/0</p>
-        <div id="tasklist"></div>
-        <input type="text" id="newtask" placeholder="Add a new task">
-        <button id="addtask">Add Task</button>
-        <button class="submit" onclick="submitDay()">Submit</button>
-        <p id="message"></p>
-
-        <a href="home/index.html">Back to Home Screen</a>
+        <div class="container">
+        <h1> Add your tasks for the day below.</h1>
+            <ul id="tasklist"></ul>
+       <p id="progress"> Completed: 0/0</p>
+    
+       <input type="text" id="taskInput"
+       placeholder="Add a task...">
+       <button onclick="addTask()">Add</button>
+    </div>
     </main>
+
+
     <script src="js/main.js"></script>
+   <a href="home/index.html">Back to Home Screen</a>
+</div>
 </body>
 </html>

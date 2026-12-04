@@ -1,48 +1,46 @@
-// console.log("main script loaded");
-
-// Select HTML elements
-const taskList = document.getElementById("tasklist");
-
 function addTask() {
-    const task = document.createElement("div");
-    task.className = "task";
+    const input = document.getElementById("taskInput");
+    const taskText = input.value.trim();
+
+    if (taskText === "") return;
+
+    const li = document.createElement("li");
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-   
-    const input = document.createElement("input");
-    input.type = "text";
-    input.placeholder = "Type your task here...";
+
+    const span = document.createElement("span");
+    span.textContent = taskText;
+    span.className = "task-text";
 
     checkbox.addEventListener("change", function() {
-    if (checkbox.checked) {
-        input.classList.add("completed");
-    } else {
-        input.classList.remove("completed");
+        li.classList.toggle("completed", checkbox.checked);
+    });
+
+    const span = document.createElement("span");
+    span.textContent = taskText;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.className = "delete-button";
+
+    deleteButton.onclick = function() {
+        li.remove();
+        updateCounter();
+    };
+
+    li.appendChild(checkbox);
+    li.appendChild(span);
+    li.appendChild(deleteButton);
+    document.getElementById("tasklist").appendChild(li);
+    input.value = "";
+    input.focus();
+}
+    document.getElementById("progress").textContent = "Completed: " + completed + "/" + tasks.length;
+
+
+document.getElementById("taskInput").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        addTask();
     }
 });
-
-input.addEventListener("input", updateProgress);
-
-task.appendChild(checkbox);
-task.appendChild(input);
-taskList.appendChild(task);
-
-updateProgress();
-}
-
-function updateProgress() {
-   
-    const tasks = document.querySelectorAll(".task");
-    let total = 0;
-    let completed = 0;
-
-    tasks.forEach(task => {
-        const input = task.querySelector("input[type='text']");
-        const checkbox = task.querySelector("input[type='checkbox']");
-if (input.value.trim() !== "") {
-    total++;
-    if (checkbox.checked) {
-        completed++;
-    }
-    });
