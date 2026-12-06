@@ -1,37 +1,3 @@
- const form = document.getElementById("feedbackForm");
-
-    form.addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        const rating = document.getElementById("rating").value;
-
-        if (rating === "") {
-            alert("Please select a rating!");
-            return;
-        }
-
-        const ratingNames = {
-            "5": "Excellent",
-            "4": "Very Good",
-            "3": "Good",
-            "2": "Fair",
-            "1": "Poor"
-        };
-
-        const stars = "⭐".repeat(Number(rating));
-
-        const result = document.getElementById("ratingResult");
-
-        result.innerHTML = `
-            <h3>Thank You for Your Feedback!</h3>
-            <p>Your Rating: ${stars}</p>
-            <p>Experience: ${ratingNames[rating]}</p>
-        `;
-
-        form.reset();
-    });
-
-// Add a new task
 function addTask() {
     const input = document.getElementById("taskInput");
     const taskText = input.value.trim();
@@ -101,77 +67,80 @@ document.getElementById("taskInput").addEventListener("keypress", function(event
 });
 
 
-document.addEventListener("DOMContentLoaded", function () {
-    const journalEntries = document.getElementById("journal-entries");
-    const journalForm = document.getElementById("journal-form");
-    const commentsInput = document.getElementById("comments");
+function addjournal() {
+    // Get the journal textarea
+    const comments = document.getElementById("comments");
 
-    // Check that required HTML elements exist
-    if (!journalEntries || !journalForm || !commentsInput) {
-        console.error("Journal elements could not be found.");
+    // Get the journal entries container
+    const journalEntries = document.getElementById("journal-entries");
+
+    // Get the text entered by the user
+    const entryText = comments.value.trim();
+
+    // Check if the textarea is empty
+    if (entryText === "") {
+        alert("Please write something before adding your entry!");
         return;
     }
 
-    // Load saved journal entries
-    function loadJournalEntries() {
-        const savedEntries = localStorage.getItem("journalEntries");
+    // Create a new journal entry
+    const entry = document.createElement("div");
+    entry.classList.add("journal-entry");
 
-        if (!savedEntries) return;
+    // Create paragraph for the journal text
+    const paragraph = document.createElement("p");
+    paragraph.textContent = entryText;
 
-        try {
-            const entries = JSON.parse(savedEntries);
+    // Create date and time
+    const date = document.createElement("small");
+    date.textContent = new Date().toLocaleString();
 
-            entries.forEach(function (comment) {
-                addJournalEntry(comment);
-            });
-        } catch (error) {
-            console.error("Error loading journal entries:", error);
-        }
+    // Add text and date to the entry
+    entry.appendChild(paragraph);
+    entry.appendChild(date);
+
+    // Display entry on the page
+    journalEntries.prepend(entry);
+
+    // Clear the textarea
+    comments.value = "";
+}
+
+
+function addFeedback() {
+
+    const comments = document.getElementById("comments");
+    const feedbackEntries = document.getElementById("feedback-entries");
+
+    const feedbackText = comments.value.trim();
+
+    // Check if feedback is empty
+    if (feedbackText === "") {
+        alert("Please enter your feedback first!");
+        return;
     }
 
-    // Save journal entries
-    function saveJournalEntries() {
-        const entries = Array.from(
-            journalEntries.querySelectorAll(".journal-entry p")
-        ).map(function (paragraph) {
-            return paragraph.textContent;
-        });
+    // Create feedback container
+    const feedback = document.createElement("div");
+    feedback.classList.add("feedback-entry");
 
-        localStorage.setItem("journalEntries", JSON.stringify(entries));
-    }
+    // Create feedback text
+    const paragraph = document.createElement("p");
+    paragraph.textContent = feedbackText;
 
-    // Create a journal entry
-    function addJournalEntry(comment) {
-        const entry = document.createElement("div");
-        entry.classList.add("journal-entry");
+    // Create date and time
+    const date = document.createElement("small");
+    date.textContent = new Date().toLocaleString();
 
-        const paragraph = document.createElement("p");
-        paragraph.textContent = comment;
+    // Add feedback and date
+    feedback.appendChild(paragraph);
+    feedback.appendChild(date);
 
-        entry.appendChild(paragraph);
-        journalEntries.appendChild(entry);
-    }
+    // Display feedback
+    feedbackEntries.prepend(feedback);
 
-    // Load entries when the page opens
-    loadJournalEntries();
+    // Clear textarea
+    comments.value = "";
 
-    // Handle journal form submission
-    journalForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        const comments = commentsInput.value.trim();
-
-        if (comments === "") {
-            alert("Please write something before saving!");
-            return;
-        }
-
-        // Add and save the new entry
-        addJournalEntry(comments);
-        saveJournalEntries();
-
-        alert("Journal entry saved successfully!");
-
-        journalForm.reset();
-    });
-});
+    alert("Thank you for your feedback!");
+}
