@@ -1,29 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Green</title>
+
+    <title>Cozy Cafe - Journal</title>
 
     <link rel="stylesheet" href="css/style.css">
-
 </head>
+
 <body>
 
     <header>
-        <h1>Journal</h1>
+        <h1>My Journal</h1>
+        <p>Take a moment to write down your thoughts and feelings.</p>
     </header>
 
     <main>
-        <form>
-            <textarea id="comments" name="comments" rows="4" cols="50" placeholder="Journal your thoughts here..."></textarea>
-            <button onclick="addjournal()">Add</button>
-            <button type="submit">Save Entry</button>
-            <div id="journal-entries"></div>
-        </div>
-        </form>
 
-        <a href="../index.html">Back to Main Menu</a>
+        <section class="journal-section">
+
+            <h2>Write Your Journal Entry</h2>
+
+            <form id="journal-form">
+
+                <label for="comments">Your Thoughts:</label>
+
+                <textarea
+                    id="comments"
+                    name="comments"
+                    rows="6"
+                    placeholder="Journal your thoughts here..."
+                    required
+                ></textarea>
+
+                <div class="journal-buttons">
+
+                    <button type="button" onclick="addjournal()">
+                        Add Entry
+                    </button>
+
+                    <button type="submit">
+                        Save Entry
+                    </button>
+
+                </div>
+
+            </form>
+
+            <section class="entries-section">
+                <h2>My Journal Entries</h2>
+
+                <div id="journal-entries">
+                    <!-- Journal entries will appear here -->
+                </div>
+            </section>
+
+        </section>
+
+        <nav>
+            <a href="../index.html">Back to Main Menu</a>
+        </nav>
+
     </main>
+    <script src="js/main.js"></script>
+
 </body>
+
 </html>
