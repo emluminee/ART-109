@@ -24,13 +24,8 @@ img {
 /* Color variables */
 
 :root {
-    --bg: #ffffff;
-    --font: #000000;
-}
-
-body.dark {
-    --bg: #000000;
-    --font: #ffffff;
+    --bg: #F8F8F0;
+    --font: #996943;
 }
 
 /* General CSS */
