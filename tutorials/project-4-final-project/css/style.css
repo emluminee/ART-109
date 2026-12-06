@@ -25,23 +25,29 @@ img {
 
 :root {
     --bg: #F8F8F0;
-    --font: #996943;
+    --font: #3A1f11;
+    --accent: #996943;
+    --button: #F5c8c8;
+    --border: #3A1f11;
+    --text: #3A1f11;
 }
 
 /* General CSS */
 
 body {
-    color: var(--font);
+    color: var(--accent);
     background-color: var(--bg);
     min-height: 100vh;
     font-family: Arial, sans-serif;
 }
 
 header {
+    color: var(--font);
     padding: 1rem;
     display: flex;
     align-items: center;
     gap: 1rem;
+    font-family: Arial, sans-serif;
 }
 
 main {
@@ -53,9 +59,37 @@ main {
 /* Buttons */
 
 button {
+    color: var(--text);
+    border: 1px solid var(--border);
+    background-color: var(--button);
     padding: 0.5rem 1rem;
     margin-bottom: 2rem;
     cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.task {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    font-family: Arial, sans-serif;
+}
+
+.music {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    font-family: Arial, sans-serif;
+}
+
+.journal {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    font-family: Arial, sans-serif;
 }
 
 /* Images */
@@ -64,10 +98,4 @@ main img {
     width: 30rem;
     max-width: 100%;
     margin: 0 auto;
-}
-
-/* Hide images */
-
-.hidden {
-    display: none;
 }
