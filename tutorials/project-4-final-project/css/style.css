@@ -1,4 +1,4 @@
-/* CSS reset */
+/* CSS Reset */
 
 *,
 *::before,
@@ -19,17 +19,18 @@ html {
 img {
     display: block;
     max-width: 100%;
+    height: auto;
 }
 
-/* Color variables */
+/* Color Variables */
 
 :root {
     --bg: #F8F8F0;
-    --font: #3A1f11;
+    --font: #3A1F11;
     --accent: #996943;
-    --button: #F5c8c8;
-    --border: #3A1f11;
-    --text: #3A1f11;
+    --button: #F5C8C8;
+    --border: #3A1F11;
+    --text: #3A1F11;
 }
 
 /* General CSS */
@@ -39,6 +40,7 @@ body {
     background-color: var(--bg);
     min-height: 100vh;
     font-family: Arial, sans-serif;
+    line-height: 1.5;
 }
 
 header {
@@ -51,6 +53,7 @@ header {
 }
 
 main {
+    width: 100%;
     max-width: 60rem;
     margin: 0 auto;
     padding: 2rem;
@@ -68,25 +71,22 @@ button {
     font-family: Arial, sans-serif;
 }
 
-.task {
-    background-color: var(--bg);
-    border: 1px solid var(--border);
-    padding: 1rem;
-    margin-bottom: 1rem;
-    font-family: Arial, sans-serif;
+button:hover {
+    opacity: 0.8;
 }
 
-.music {
-    background-color: var(--bg);
-    border: 1px solid var(--border);
-    padding: 1rem;
-    margin-bottom: 1rem;
-    font-family: Arial, sans-serif;
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
+/* Content Sections */
+
+.task,
+.music,
 .journal {
     background-color: var(--bg);
-    border: 1px solid var(--border);
+    color: var(--font);
     padding: 1rem;
     margin-bottom: 1rem;
     font-family: Arial, sans-serif;
@@ -97,5 +97,18 @@ button {
 main img {
     width: 30rem;
     max-width: 100%;
+    height: auto;
     margin: 0 auto;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+    main {
+        padding: 1rem;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
 }

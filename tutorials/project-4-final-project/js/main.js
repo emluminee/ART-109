@@ -99,3 +99,79 @@ document.getElementById("taskInput").addEventListener("keypress", function(event
         addTask();
     }
 });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const journalEntries = document.getElementById("journal-entries");
+    const journalForm = document.getElementById("journal-form");
+    const commentsInput = document.getElementById("comments");
+
+    // Check that required HTML elements exist
+    if (!journalEntries || !journalForm || !commentsInput) {
+        console.error("Journal elements could not be found.");
+        return;
+    }
+
+    // Load saved journal entries
+    function loadJournalEntries() {
+        const savedEntries = localStorage.getItem("journalEntries");
+
+        if (!savedEntries) return;
+
+        try {
+            const entries = JSON.parse(savedEntries);
+
+            entries.forEach(function (comment) {
+                addJournalEntry(comment);
+            });
+        } catch (error) {
+            console.error("Error loading journal entries:", error);
+        }
+    }
+
+    // Save journal entries
+    function saveJournalEntries() {
+        const entries = Array.from(
+            journalEntries.querySelectorAll(".journal-entry p")
+        ).map(function (paragraph) {
+            return paragraph.textContent;
+        });
+
+        localStorage.setItem("journalEntries", JSON.stringify(entries));
+    }
+
+    // Create a journal entry
+    function addJournalEntry(comment) {
+        const entry = document.createElement("div");
+        entry.classList.add("journal-entry");
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = comment;
+
+        entry.appendChild(paragraph);
+        journalEntries.appendChild(entry);
+    }
+
+    // Load entries when the page opens
+    loadJournalEntries();
+
+    // Handle journal form submission
+    journalForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const comments = commentsInput.value.trim();
+
+        if (comments === "") {
+            alert("Please write something before saving!");
+            return;
+        }
+
+        // Add and save the new entry
+        addJournalEntry(comments);
+        saveJournalEntries();
+
+        alert("Journal entry saved successfully!");
+
+        journalForm.reset();
+    });
+});
