@@ -1,11 +1,17 @@
 function addTask() {
     const input = document.getElementById("taskInput");
+    const taskList = document.getElementById("tasklist");
+
+    if (!input || !taskList) return;
+
     const taskText = input.value.trim();
 
     if (taskText === "") {
+        alert("Please enter a task!");
         return;
     }
 
+    // Create list item
     const li = document.createElement("li");
 
     // Create checkbox
@@ -18,7 +24,7 @@ function addTask() {
     span.className = "task-text";
 
     // Mark task as completed
-    checkbox.addEventListener("change", function() {
+    checkbox.addEventListener("change", function () {
         li.classList.toggle("completed", checkbox.checked);
         updateCounter();
     });
@@ -28,93 +34,99 @@ function addTask() {
     deleteButton.textContent = "Delete";
     deleteButton.className = "delete-button";
 
-    deleteButton.onclick = function() {
+    deleteButton.addEventListener("click", function () {
         li.remove();
         updateCounter();
-    };
+    });
 
-    // Add elements to list item
+    // Add elements
     li.appendChild(checkbox);
     li.appendChild(span);
     li.appendChild(deleteButton);
 
-    // Add task to task list
-    document.getElementById("tasklist").appendChild(li);
+    taskList.appendChild(li);
 
+    // Clear input
     input.value = "";
     input.focus();
 
     updateCounter();
 }
 
+
 // Update completed task counter
 function updateCounter() {
-    const tasks = document.querySelectorAll("#tasklist li");
-    const completed = document.querySelectorAll(
-        "#tasklist li input[type='checkbox']:checked"
+    const taskList = document.getElementById("tasklist");
+    const progress = document.getElementById("progress");
+
+    if (!taskList || !progress) return;
+
+    const tasks = taskList.querySelectorAll("li");
+    const completed = taskList.querySelectorAll(
+        "input[type='checkbox']:checked"
     );
 
-    document.getElementById("progress").textContent =
+    progress.textContent =
         "Completed: " + completed.length + "/" + tasks.length;
 }
 
-// Add task when Enter is pressed
-document.getElementById("taskInput").addEventListener("keypress", function(event) {
-    if (event.key === "Enter") {
-        event.preventDefault();
-        addTask();
-    }
-});
 
+// Add task when Enter is pressed
+const taskInput = document.getElementById("taskInput");
+
+if (taskInput) {
+    taskInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            addTask();
+        }
+    });
+}
 
 function addjournal() {
-    // Get the journal textarea
     const comments = document.getElementById("comments");
-
-    // Get the journal entries container
     const journalEntries = document.getElementById("journal-entries");
 
-    // Get the text entered by the user
+    if (!comments || !journalEntries) return;
+
     const entryText = comments.value.trim();
 
-    // Check if the textarea is empty
     if (entryText === "") {
         alert("Please write something before adding your entry!");
         return;
     }
 
-    // Create a new journal entry
+    // Create journal entry
     const entry = document.createElement("div");
     entry.classList.add("journal-entry");
 
-    // Create paragraph for the journal text
+    // Create paragraph
     const paragraph = document.createElement("p");
     paragraph.textContent = entryText;
 
-    // Create date and time
+    // Create date
     const date = document.createElement("small");
     date.textContent = new Date().toLocaleString();
 
-    // Add text and date to the entry
+    // Add content
     entry.appendChild(paragraph);
     entry.appendChild(date);
 
-    // Display entry on the page
+    // Display entry
     journalEntries.prepend(entry);
 
-    // Clear the textarea
+    // Clear textarea
     comments.value = "";
 }
 
-
 function addFeedback() {
-
-    const comments = document.getElementById("comments");
+    const comments = document.getElementById("feedback-comments");
     const feedbackEntries = document.getElementById("feedback-entries");
+
+    if (!comments || !feedbackEntries) return;
 
     const feedbackText = comments.value.trim();
 
-    // Check if feedback is empty
     if (feedbackText === "") {
         alert("Please enter your feedback first!");
         return;
@@ -128,11 +140,11 @@ function addFeedback() {
     const paragraph = document.createElement("p");
     paragraph.textContent = feedbackText;
 
-    // Create date and time
+    // Create date
     const date = document.createElement("small");
     date.textContent = new Date().toLocaleString();
 
-    // Add feedback and date
+    // Add content
     feedback.appendChild(paragraph);
     feedback.appendChild(date);
 
