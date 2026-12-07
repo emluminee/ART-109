@@ -7,13 +7,10 @@
 
     <title>Your Daily Task List - Cozy Cat Cafe</title>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Press+Start+2P&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Press+Start+2P&display=swap" rel="stylesheet">
-
-    <!-- CSS -->
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
@@ -29,55 +26,35 @@
 
             <section class="task-section">
 
-                <!-- Task List -->
                 <ul id="tasklist">
                     <!-- Tasks will appear here -->
                 </ul>
 
-                <!-- Task Progress -->
                 <p id="progress">Completed: 0/0</p>
 
-                <!-- Task Input -->
                 <div class="task-input">
                     <input
                         type="text"
                         id="taskInput"
                         placeholder="Add a task..."
-                        aria-label="Enter a new task"
                     >
 
-                    <button type="button" onclick="addTask()">
-                        Add Task
-                    </button>
+                    <button onclick="addTask()">Add Task</button>
                 </div>
 
-                <p class="task-note">
-                    Note: Refreshing the page will clear your tasks.
-                </p>
+                <p> refresh page tasks goes away</p>
 
-                <!-- Task GIF -->
-                <img
-                    src="../media/tasks.gif"
-                    alt="Animated task illustration"
-                    class="tasks-gif"
-                >
+                <img src="../media/tasks.gif" alt="Tasks GIF" class="tasks-gif">
 
             </section>
 
-            <!-- Navigation -->
             <nav>
-                <button
-                    type="button"
-                    onclick="window.location.href='../index.html'"
-                >
-                    Back to Home Screen
-                </button>
+                <button onclick="window.location.href='../index.html'">Back to Home Screen</button>
             </nav>
 
         </div>
     </main>
 
-    <!-- JavaScript -->
     <script src="../js/main.js"></script>
 
 </body>
